@@ -4,6 +4,8 @@ const routes = {
   "/": "product",
   "/trang-chu": "product",
   "/gioi-thieu": "about",
+  "/chinh-sach-bao-mat": "privacy",
+  "/dieu-khoan": "terms",
 };
 
 const pageConfig = {
@@ -19,6 +21,18 @@ const pageConfig = {
     css: "/css/about.css",
     js: "/js/about.js",
     title: "Về LAVIS AI — Lettuce AI Vision System",
+  },
+  privacy: {
+    html: "/html/privacy.html",
+    css: "/css/legal.css",
+    js: "/js/legal.js",
+    title: "Chính sách bảo mật — LAVIS AI",
+  },
+  terms: {
+    html: "/html/terms.html",
+    css: "/css/legal.css",
+    js: "/js/legal.js",
+    title: "Điều khoản website — LAVIS AI",
   },
 };
 
