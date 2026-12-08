@@ -136,7 +136,11 @@ export function init() {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    const consentRequired = consent.required;
+    consent.required = false;
+    const isValid = form.reportValidity();
+    consent.required = consentRequired;
+    if (!isValid) return;
 
     if (!consent?.checked || !consentApproved) {
       openConsent();
