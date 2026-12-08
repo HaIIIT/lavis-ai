@@ -699,3 +699,57 @@
 .consent-check a { color: var(--lavis-green-dark); font-weight: 700; text-underline-offset: 3px; }
 .contact-form button:disabled { opacity: .65; cursor: wait; }
 .form-feedback { min-height: 1.5em; }
+
+
+/* Consent review dialog */
+.lavis-modal-backdrop { position:fixed; inset:0; z-index:10020; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(12,32,22,.55); backdrop-filter:blur(7px); }
+.lavis-modal-backdrop.is-visible { display:flex; }
+.lavis-consent-modal { position:relative; width:min(620px,100%); max-height:min(88vh,760px); overflow:auto; padding:32px; border-radius:22px; background:#fff; box-shadow:0 25px 80px rgba(0,0,0,.22); animation:lavisModalIn .22s ease-out; }
+.lavis-consent-modal h2 { margin:14px 0 7px; color:var(--lavis-green-dark); font-size:1.55rem; }
+.lavis-modal-intro { margin:0 0 20px; color:var(--text-muted); font-size:.85rem; }
+.lavis-modal-close { position:absolute; top:16px; right:18px; width:34px; height:34px; border:0; border-radius:50%; background:#f1f5f1; color:#526258; font-size:1.5rem; cursor:pointer; }
+.lavis-legal-choice { padding:16px; margin:12px 0; border:1px solid #e1eae2; border-radius:13px; background:#fbfdfb; }
+.lavis-legal-choice-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.lavis-legal-choice-head b,.lavis-legal-choice-head small { display:block; }
+.lavis-legal-choice-head b { color:#244b35; font-size:.88rem; }
+.lavis-legal-choice-head small { margin-top:4px; color:#7c8c81; font-size:.73rem; }
+.lavis-legal-choice-head a { flex:0 0 auto; color:var(--lavis-green-dark); font-size:.76rem; font-weight:800; text-decoration:none; }
+.lavis-legal-choice > label { display:flex; flex-direction:row; align-items:center; gap:9px; margin-top:13px; color:#53665a; font-size:.78rem; font-weight:600; }
+.lavis-legal-choice input { width:16px; height:16px; accent-color:var(--lavis-green-dark); }
+.lavis-modal-hint { color:#839087; font-size:.73rem; }
+.lavis-modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:20px; }
+.lavis-modal-actions button:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+
+/* Sending and completion experience */
+body.lavis-modal-open { overflow:hidden; }
+.lavis-submit-overlay { position:fixed; inset:0; z-index:10030; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(10,28,19,.58); backdrop-filter:blur(9px); }
+.lavis-submit-overlay.is-visible { display:flex; }
+.lavis-submit-card { width:min(460px,100%); padding:34px 30px 30px; text-align:center; border:1px solid rgba(255,255,255,.7); border-radius:24px; background:rgba(255,255,255,.97); box-shadow:0 25px 90px rgba(0,0,0,.24); animation:lavisModalIn .25s ease-out; }
+.lavis-loader-mark { position:relative; width:112px; height:112px; display:grid; place-items:center; margin:0 auto 22px; }
+.lavis-submit-logo { width:66px; height:66px; object-fit:contain; position:relative; z-index:2; transition:opacity .25s, transform .35s; }
+.lavis-orbit { position:absolute; inset:2px; border:2px solid transparent; border-radius:50%; }
+.lavis-orbit-green { border-top-color:#2e9b57; border-right-color:#2e9b57; animation:lavisSpin 1.15s linear infinite; }
+.lavis-orbit-white { inset:9px; border-bottom-color:#d7e4dc; border-left-color:#d7e4dc; animation:lavisSpinReverse 1.15s linear infinite; }
+.lavis-success-mark { display:none; width:66px; height:66px; border:3px solid #2e9b57; border-radius:50%; color:#258b4b; align-items:center; justify-content:center; background:#f0faf2; }
+.lavis-success-mark svg { width:38px; height:38px; fill:none; stroke:currentColor; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:50; stroke-dashoffset:50; }
+.lavis-submit-title { margin:0 0 7px; color:#194c31; font-size:1.3rem; }
+.lavis-submit-description { margin:0; color:#718078; font-size:.83rem; line-height:1.7; }
+.lavis-submit-details { margin:20px 0; padding:15px 17px; border-radius:13px; background:#f3f8f3; text-align:left; }
+.lavis-submit-details p { margin:6px 0; color:#526459; font-size:.78rem; }
+.lavis-submit-details b { color:#244b35; }
+.lavis-submit-details .lavis-submit-note { margin-top:12px; padding-top:10px; border-top:1px solid #dce9de; color:#2e7447; }
+.lavis-submit-done { min-width:150px; margin-top:20px; }
+.lavis-submit-overlay.is-complete .lavis-orbit { animation:none; border:3px solid #2e9b57; inset:2px; }
+.lavis-submit-overlay.is-complete .lavis-orbit-white { display:none; }
+.lavis-submit-overlay.is-complete .lavis-submit-logo { display:none; }
+.lavis-submit-overlay.is-complete .lavis-success-mark { display:flex; animation:lavisPop .35s ease-out; }
+.lavis-submit-overlay.is-complete .lavis-success-mark svg { animation:lavisDrawCheck .4s .12s ease forwards; }
+.lavis-submit-overlay.has-error .lavis-orbit { border-color:#d6a13c; }
+.lavis-submit-overlay.has-error .lavis-success-mark { border-color:#d6a13c; color:#a87517; }
+@keyframes lavisSpin { to { transform:rotate(360deg); } }
+@keyframes lavisSpinReverse { to { transform:rotate(-360deg); } }
+@keyframes lavisModalIn { from { opacity:0; transform:translateY(10px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+@keyframes lavisPop { from { transform:scale(.7); opacity:0; } to { transform:scale(1); opacity:1; } }
+@keyframes lavisDrawCheck { to { stroke-dashoffset:0; } }
+@media (max-width:600px) { .lavis-consent-modal { padding:25px 20px; } .lavis-legal-choice-head { flex-direction:column; } .lavis-modal-actions { flex-direction:column-reverse; } .lavis-modal-actions button { width:100%; } .lavis-submit-card { padding:30px 22px 24px; } }
+@media (prefers-reduced-motion:reduce) { .lavis-orbit,.lavis-submit-card,.lavis-consent-modal { animation:none !important; } }
