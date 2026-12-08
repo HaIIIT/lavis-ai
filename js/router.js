@@ -3,6 +3,10 @@ import { loadHTML, loadPageStyle, runPageScript } from "./loader.js";
 const routes = {
   "/": "product",
   "/trang-chu": "product",
+  "/san-pham": "product",
+  "/giai-phap": "product",
+  "/cong-nghe": "product",
+  "/lien-he": "product",
   "/gioi-thieu": "about",
   "/chinh-sach-bao-mat": "privacy",
   "/dieu-khoan": "terms",
@@ -64,6 +68,9 @@ export async function renderRoute(
 ) {
   const key = getRouteKey(pathname);
   const cfg = pageConfig[key];
+  if (!hash && pathname === "/lien-he") hash = "#lien-he";
+  if (!hash && pathname === "/cong-nghe") hash = "#cong-nghe";
+  if (!hash && pathname === "/giai-phap") hash = "#solutions";
 
   document.title = cfg.title;
   loadPageStyle(cfg.css);
