@@ -501,9 +501,9 @@ function initConsultForm() {
 
   const showComplete = (details) => {
     overlay.classList.add("is-complete");
-    overlay.querySelector(".lavis-submit-title").textContent = "Gửi yêu cầu thành công!";
+    overlay.querySelector(".lavis-submit-title").textContent = "Đã chuyển yêu cầu";
     overlay.querySelector(".lavis-submit-description").textContent =
-      "Thông tin đăng ký tư vấn của bạn đã được gửi đến LAVIS AI.";
+      "Website đã chuyển yêu cầu đến hệ thống tiếp nhận. Nhóm LAVIS AI sẽ liên hệ theo thông tin bạn cung cấp.";
     const detailBox = overlay.querySelector(".lavis-submit-details");
     detailBox.innerHTML = details;
     detailBox.hidden = false;
