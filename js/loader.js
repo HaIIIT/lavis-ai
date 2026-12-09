@@ -23,6 +23,14 @@ export function loadPageStyle(cssPath, id = "page-style") {
   link.href = cssPath;
 }
 export async function runPageScript(jsPath) {
+  if (typeof window.__lavisPageCleanup === "function") {
+    window.__lavisPageCleanup();
+  }
+  window.__lavisPageCleanup = null;
+
   const mod = await import(`${jsPath}?v=${Date.now()}`);
-  if (typeof mod.init === "function") mod.init();
+  if (typeof mod.init === "function") {
+    const cleanup = mod.init();
+    if (typeof cleanup === "function") window.__lavisPageCleanup = cleanup;
+  }
 }
