@@ -158,12 +158,12 @@ const BED_DATA = {
 
 function initScrollReveals() {
   const targets = document.querySelectorAll("[data-reveal]");
-  if (!targets.length) return;
+  if (!targets.length) return () => {};
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduceMotion || !("IntersectionObserver" in window)) {
     targets.forEach((el) => el.classList.add("is-revealed"));
-    return;
+    return () => {};
   }
 
   const observer = new IntersectionObserver(
@@ -179,12 +179,13 @@ function initScrollReveals() {
   );
 
   targets.forEach((el) => observer.observe(el));
+  return () => observer.disconnect();
 }
 
 function initParallax() {
   const panels = document.querySelectorAll("[data-parallax]");
-  if (!panels.length) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!panels.length) return () => {};
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
 
   let ticking = false;
   const update = () => {
@@ -203,16 +204,14 @@ function initParallax() {
     });
   };
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    },
-    { passive: true },
-  );
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  return () => window.removeEventListener("scroll", onScroll);
 }
 
 function initShowcase() {
@@ -420,7 +419,7 @@ function createSendingOverlay() {
 
 function initConsultForm() {
   const form = document.getElementById("consult-form");
-  if (!form) return;
+  if (!form) return () => {};
 
   createConsentDialog();
   createSendingOverlay();
@@ -463,11 +462,12 @@ function initConsultForm() {
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) closeConsent();
   });
-  document.addEventListener("keydown", (event) => {
+  const onDocumentKeydown = (event) => {
     if (event.key === "Escape" && dialog.classList.contains("is-visible")) {
       closeConsent();
     }
-  });
+  };
+  document.addEventListener("keydown", onDocumentKeydown);
 
   const readPrivacy = dialog.querySelector("#read-privacy");
   const readTerms = dialog.querySelector("#read-terms");
@@ -621,11 +621,23 @@ function initConsultForm() {
       if (submitButton) submitButton.disabled = false;
     }
   });
+
+  return () => {
+    document.removeEventListener("keydown", onDocumentKeydown);
+    document.body.classList.remove("lavis-modal-open");
+    dialog.remove();
+    overlay.remove();
+  };
 }
 
 export function init() {
-  initScrollReveals();
-  initParallax();
-  initShowcase();
-  initConsultForm();
+  const cleanups = [
+    initScrollReveals(),
+    initParallax(),
+    (initShowcase(), () => {}),
+    initConsultForm(),
+  ];
+  return () => cleanups.forEach((cleanup) => {
+    if (typeof cleanup === "function") cleanup();
+  });
 }
