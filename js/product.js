@@ -431,6 +431,7 @@ function initConsultForm() {
   const overlay = document.getElementById("lavis-submit-overlay");
   const submitButton = form.querySelector('button[type="submit"]');
   let consentApproved = Boolean(consent?.checked);
+  let isSubmitting = false;
 
   const setFeedback = (msg = "", isError = false) => {
     if (!feedback) return;
@@ -521,12 +522,13 @@ function initConsultForm() {
       readPrivacy.checked = false;
       readTerms.checked = false;
       updateAcceptState();
-      setFeedback("Đã ghi nhận yêu cầu tư vấn. Cảm ơn bạn đã liên hệ LAVIS AI.");
+      setFeedback("Yêu cầu đã được chuyển từ website. Cảm ơn bạn đã liên hệ LAVIS AI.");
     }
   });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (isSubmitting) return;
     setFeedback("");
 
     const consentRequired = consent.required;
@@ -553,6 +555,13 @@ function initConsultForm() {
       message: document.getElementById("lead-message")?.value.trim() || "",
     };
 
+    const phoneDigits = data.phone.replace(/\\D/g, "");
+    if (phoneDigits.length < 9 || phoneDigits.length > 15) {
+      setFeedback("Vui lòng nhập số điện thoại hợp lệ (từ 9 đến 15 chữ số).", true);
+      document.getElementById("lead-phone")?.focus();
+      return;
+    }
+
     const payload = new URLSearchParams({
       ...data,
       consent: "Đã đọc và đồng ý",
@@ -561,14 +570,27 @@ function initConsultForm() {
       source: "LAVIS AI website",
     });
 
+    isSubmitting = true;
     if (submitButton) submitButton.disabled = true;
     document.body.classList.add("lavis-modal-open");
     showSending();
 
     try {
-      // Apps Script đang nhận POST dạng form-urlencoded; no-cors không đọc được response.
-      await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: payload });
-      await new Promise((resolve) => setTimeout(resolve, 850));
+      // Apps Script nhận POST form-urlencoded. no-cors không cho trình duyệt đọc phản hồi máy chủ.
+      // Vì vậy giao diện chỉ xác nhận đã chuyển yêu cầu, không khẳng định Sheet/email đã xử lý xong.
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: payload,
+          signal: controller.signal,
+        });
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 650));
       const safe = (value) =>
         String(value).replace(/[&<>"']/g, (char) =>
           ({
@@ -595,6 +617,7 @@ function initConsultForm() {
       overlay.querySelector(".lavis-submit-details").hidden = true;
       setFeedback("Không thể gửi yêu cầu do lỗi kết nối. Vui lòng thử lại.", true);
     } finally {
+      isSubmitting = false;
       if (submitButton) submitButton.disabled = false;
     }
   });
