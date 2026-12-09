@@ -1,10 +1,11 @@
 export function init() {
   const revealTargets = document.querySelectorAll("[data-reveal]");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let observer = null;
   if (reduceMotion || !("IntersectionObserver" in window)) {
     revealTargets.forEach((el) => el.classList.add("is-revealed"));
   } else {
-    const observer = new IntersectionObserver(
+    observer = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -38,4 +39,6 @@ export function init() {
       activate();
     });
   });
+
+  return () => observer?.disconnect();
 }
