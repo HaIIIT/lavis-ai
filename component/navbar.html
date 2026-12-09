@@ -1,9 +1,10 @@
-<header class="navbar">
+<header class="navbar" id="site-navbar">
   <div class="container nav-inner">
     <a
       href="/trang-chu"
       data-link
       data-route="product"
+      data-nav-target="home"
       class="brand"
       aria-label="LAVIS AI - Trang chủ"
     >
@@ -21,29 +22,32 @@
     <button
       class="nav-toggle"
       id="nav-toggle"
-      aria-label="Mở menu"
+      aria-label="Mở menu điều hướng"
       aria-expanded="false"
+      aria-controls="nav-links"
     >
       <i data-lucide="menu"></i>
     </button>
 
-    <nav class="nav-links" id="nav-links">
-      <a href="/san-pham" data-link data-route="product" class="nav-item"
+    <nav class="nav-links" id="nav-links" aria-label="Điều hướng chính">
+      <a href="/trang-chu" data-link data-route="product" data-nav-target="home" class="nav-item"
+        >Trang chủ</a
+      >
+      <a href="/giai-phap" data-link data-route="product" data-nav-target="solutions" class="nav-item"
         >Giải pháp</a
       >
-
-      <a href="/gioi-thieu" data-link data-route="about" class="nav-item"
-        >Về LAVIS AI</a
+      <a href="/san-pham" data-link data-route="product" data-nav-target="san-pham" class="nav-item"
+        >Sản phẩm</a
       >
-
-      <a
-        href="/cong-nghe"
-        data-link
-        data-route="product"
-        class="nav-item"
+      <a href="/cong-nghe" data-link data-route="product" data-nav-target="cong-nghe" class="nav-item"
         >Công nghệ</a
       >
-
+      <a href="/gioi-thieu" data-link data-route="about" data-nav-target="about" class="nav-item"
+        >Về chúng tôi</a
+      >
+      <a href="/lien-he" data-link data-route="product" data-nav-target="lien-he" class="nav-item nav-contact-link"
+        >Liên hệ</a
+      >
       <a
         href="/lien-he"
         data-link
