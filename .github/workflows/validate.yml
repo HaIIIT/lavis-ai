@@ -1,0 +1,29 @@
+name: Validate LAVIS AI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "redesign/**"]
+
+jobs:
+  javascript:
+    name: JavaScript syntax and site references
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript files
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            node --check "$file"
+          done < <(find js component -type f -name '*.js' -print0)
+      - name: Validate local assets and anchors
+        run: node scripts/validate-site.mjs

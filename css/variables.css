@@ -1,19 +1,39 @@
 :root {
+  /* Core AgriTech Palette */
+  --lavis-green-deep: #0d3d28;
   --lavis-green-dark: #145c3c;
-  --lavis-green: #68b84d;
-  --lavis-green-soft: #eef7ed;
+  --lavis-green: #4ead44;
+  --lavis-green-bright: #68b84d;
+  --lavis-green-soft: #edf7ee;
+  --lavis-mint: #f4faf5;
+
+  /* Tech & Brand Accents */
+  --lavis-navy: #0e1f1c;
+  --lavis-charcoal: #182b27;
   --lavis-blue: #1686c8;
   --lavis-blue-soft: #edf6fc;
+  --lavis-amber: #d48817;
+  --lavis-amber-soft: #fef6e7;
   --lavis-red: #df4545;
+
+  /* Neutrals & Surfaces */
   --lavis-white: #ffffff;
-  --surface: #f7faf7;
+  --surface: #f6faf7;
   --surface-card: #ffffff;
-  --text-main: #173528;
-  --text-muted: #66786e;
-  --border-soft: #e2ebe4;
-  --shadow-sm: 0 8px 24px rgba(20, 92, 60, .06);
-  --shadow-md: 0 18px 48px rgba(20, 92, 60, .12);
+  --text-main: #132820;
+  --text-secondary: #3f554a;
+  --text-muted: #5f7268;
+  --border-soft: #dfeae1;
+  --border-strong: #c6dacb;
+
+  /* Elevation & Motion */
+  --shadow-xs: 0 2px 8px rgba(15, 58, 39, 0.04);
+  --shadow-sm: 0 8px 24px rgba(15, 58, 39, 0.06);
+  --shadow-md: 0 18px 44px rgba(15, 58, 39, 0.10);
+  --shadow-lg: 0 28px 68px rgba(14, 31, 28, 0.14);
   --radius-sm: 10px;
-  --radius-md: 18px;
-  --radius-lg: 26px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 30px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }

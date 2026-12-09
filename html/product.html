@@ -1,342 +1,1036 @@
 <div class="product-page">
+  <!-- 1. HERO SECTION -->
   <section class="hero">
+    <div class="hero-bg-grid" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow"
-          ><i data-lucide="sprout"></i> Lettuce AI Vision System</span
-        >
-        <p class="hero-kicker">SMART HYDROPONIC FARMING</p>
-        <h1>Canh tác thông minh.<br /><em>Vững tương lai xanh.</em></h1>
+        <span class="eyebrow">
+          <i data-lucide="sprout"></i> Lettuce AI Vision System
+        </span>
+        <p class="hero-kicker">AGRI-TECH SMART HYDROPONICS</p>
+        <h1>
+          Canh tác thông minh.<br />
+          <em>Xà lách khỏe mạnh.</em><br />
+          Quyết định chuẩn xác.
+        </h1>
         <p class="hero-desc">
-          LAVIS AI kết hợp trí tuệ nhân tạo, thiết bị IoT và hệ thống thủy canh
-          để hỗ trợ người trồng theo dõi sinh trưởng, nhận biết sớm dấu hiệu bất
-          thường trên cây xà lách.
+          LAVIS AI kết hợp thị giác máy tính (Computer Vision), trí tuệ nhân tạo
+          và giám sát IoT để giúp người trồng thủy canh nắm bắt tình trạng cây
+          trồng, nhận biết sớm dấu hiệu bất thường và quản lý canh tác hiệu quả
+          hơn.
         </p>
         <div class="hero-actions">
-          <a href="/giai-phap" class="btn btn-primary"
-            >Khám phá giải pháp <i data-lucide="arrow-right"></i
-          ></a>
-          <a href="/lien-he" class="btn btn-secondary">Đăng ký tư vấn</a>
+          <a href="/giai-phap" data-link class="btn btn-primary">
+            Khám phá giải pháp <i data-lucide="arrow-right"></i>
+          </a>
+          <a href="/lien-he" data-link class="btn btn-secondary">
+            Nhận tư vấn <i data-lucide="calendar-check"></i>
+          </a>
         </div>
         <div class="hero-proof">
-          <div><b>AI</b><span>Phân tích hình ảnh</span></div>
-          <div><b>IoT</b><span>Giám sát môi trường</span></div>
-          <div><b>Green</b><span>Canh tác bền vững</span></div>
+          <div>
+            <b>AI Vision</b>
+            <span>Hỗ trợ phân tích hình ảnh lá</span>
+          </div>
+          <div>
+            <b>IoT Sensors</b>
+            <span>Theo dõi nhiệt độ &amp; độ ẩm</span>
+          </div>
+          <div>
+            <b>Centralized</b>
+            <span>Quản lý tập trung theo từng luống</span>
+          </div>
         </div>
       </div>
+
       <div class="hero-art">
-        <div class="hero-photo">
+        <div class="hero-visual-frame">
           <img
-            src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=1200&q=85"
-            alt="Không gian trồng rau xanh trong nhà kính"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Leafy_Greens_Hydroponics.jpg?width=1400"
+            alt="Ảnh minh họa hệ thống trồng xà lách thủy canh trong nhà kính"
+            class="hero-main-photo"
           />
-          <div class="photo-shade"></div>
-          <div class="photo-caption">
-            <span class="live-dot"></span>
+          <div class="hero-photo-scrim" aria-hidden="true"></div>
+
+          <!-- Subtle AI Vision Inspection Markers -->
+          <div class="vision-marker marker-healthy" aria-label="Vùng theo dõi luống A1">
+            <span class="marker-corner tl"></span>
+            <span class="marker-corner tr"></span>
+            <span class="marker-corner bl"></span>
+            <span class="marker-corner br"></span>
+            <span class="marker-tag">
+              <i class="status-dot green"></i> Luống A1 · Sinh trưởng ổn định
+            </span>
+          </div>
+
+          <div class="vision-marker marker-alert" aria-label="Cảnh báo sớm luống A2">
+            <span class="marker-corner tl"></span>
+            <span class="marker-corner tr"></span>
+            <span class="marker-corner bl"></span>
+            <span class="marker-corner br"></span>
+            <span class="marker-tag amber">
+              <i class="status-dot amber"></i> Khay A2-08 · Cần kiểm tra lá
+            </span>
+          </div>
+
+          <!-- Top-left Live Camera Badge -->
+          <div class="hero-hud-top">
+            <span class="live-pulse"></span>
             <div>
-              <b>Smart Farm Ecosystem</b><small>AI · IoT · Hydroponics</small>
+              <strong>DEMO · CAM-A02 · Giàn thủy canh A</strong>
+              <small>Minh họa giám sát hình ảnh &amp; dữ liệu môi trường</small>
+            </div>
+          </div>
+
+          <!-- Bottom Telemetry Strip -->
+          <div class="hero-hud-bottom">
+            <div class="telemetry-pill">
+              <i data-lucide="thermometer"></i>
+              <div>
+                <small>Nhiệt độ</small>
+                <b>24.6°C</b>
+              </div>
+            </div>
+            <div class="telemetry-pill">
+              <i data-lucide="droplets"></i>
+              <div>
+                <small>Độ ẩm</small>
+                <b>72%</b>
+              </div>
+            </div>
+            <div class="telemetry-pill">
+              <i data-lucide="flask-conical"></i>
+              <div>
+                <small>pH / EC</small>
+                <b>6.0 · 1.5</b>
+              </div>
             </div>
           </div>
         </div>
-        <div class="floating-panel panel-top">
+
+        <div class="floating-panel panel-top" data-parallax="0.04">
           <span class="panel-icon"><i data-lucide="scan-eye"></i></span>
-          <div><small>AI VISION</small><b>Phân tích hình ảnh</b></div>
+          <div>
+            <small>AI VISION MONITOR</small>
+            <b>Phát hiện bất thường sớm</b>
+          </div>
         </div>
-        <div class="floating-panel panel-bottom">
-          <span class="panel-icon blue"><i data-lucide="droplets"></i></span>
-          <div><small>SMART HYDROPONICS</small><b>Giám sát hệ thống</b></div>
+
+        <div class="floating-panel panel-bottom" data-parallax="-0.04">
+          <span class="panel-icon blue"><i data-lucide="history"></i></span>
+          <div>
+            <small>GROWTH TIMELINE</small>
+            <b>Đối chiếu ảnh sinh trưởng</b>
+          </div>
         </div>
-        <div class="hero-orbit"></div>
       </div>
     </div>
   </section>
 
-  <section class="trust-strip">
+  <!-- TRUST / ECOSYSTEM BAR -->
+  <section class="trust-strip" aria-label="Thành phần hệ sinh thái LAVIS AI">
     <div class="container trust-inner">
-      <span>GIẢI PHÁP ĐỒNG BỘ</span><b>Phần mềm AI</b><i></i><b>Thiết bị IoT</b
-      ><i></i><b>Hệ thống thủy canh</b>
+      <span>HỆ SINH THÁI ĐỒNG BỘ</span>
+      <b>Thị giác máy tính AI</b>
+      <i></i>
+      <b>Cảm biến môi trường IoT</b>
+      <i></i>
+      <b>Dashboard quản lý tập trung</b>
+      <i></i>
+      <b>Tích hợp giàn thủy canh thực tế</b>
     </div>
   </section>
 
-  <section class="section" id="solutions">
+  <!-- 2. REAL PROBLEMS SECTION -->
+  <section class="section problems-section" id="van-de">
     <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">LAVIS AI ecosystem</span>
-        <h2>Một hệ sinh thái.<br />Ba cấu phần kết nối.</h2>
+      <div class="section-header" data-reveal>
+        <span class="eyebrow"><i data-lucide="alert-circle"></i> Thách thức thực tế</span>
+        <h2>Vì sao cách theo dõi thủ công không còn đủ khi mở rộng giàn thủy canh?</h2>
         <p>
-          Tùy theo nhu cầu, nhà vườn có thể lựa chọn từng cấu phần hoặc triển
-          khai giải pháp đồng bộ từ phần mềm đến mô hình canh tác.
+          Trong vận hành thực tế, người trồng xà lách thủy canh thường đối mặt
+          với ba nút thắt lớn làm tốn nhiều công sức nhưng vẫn khó kiểm soát kịp thời.
         </p>
       </div>
+
+      <div class="problems-grid">
+        <article class="problem-card" data-reveal style="--reveal-delay: 40ms">
+          <div class="problem-media">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Hydroponic_Farming.jpg?width=900"
+              alt="Kiểm tra thủ công các giàn xà lách thủy canh"
+              loading="lazy"
+            />
+            <span class="problem-num">01</span>
+          </div>
+          <div class="problem-body">
+            <span class="problem-tag">MANUAL MONITORING</span>
+            <h3>Kiểm tra thủ công lặp lại</h3>
+            <p>
+              Người trồng phải trực tiếp đi kiểm tra từng luống nhiều lần mỗi ngày,
+              rất khó quan sát đồng đều từng khay cây khi số lượng giàn tăng lên.
+            </p>
+          </div>
+        </article>
+
+        <article class="problem-card" data-reveal style="--reveal-delay: 120ms">
+          <div class="problem-media">
+            <img
+              src="https://images.unsplash.com/photo-1529313780224-1a12b68bed16?auto=format&fit=crop&w=900&q=80"
+              alt="Cần phát hiện sớm dấu hiệu sâu bệnh và biến đổi lá trên cây xà lách"
+              loading="lazy"
+            />
+            <span class="problem-num">02</span>
+          </div>
+          <div class="problem-body">
+            <span class="problem-tag">LATE DETECTION</span>
+            <h3>Phát hiện dấu hiệu bất thường muộn</h3>
+            <p>
+              Các biểu hiện ban đầu của sâu bệnh, cháy mép lá hoặc sinh trưởng chậm
+              dễ bị bỏ sót bằng mắt thường, làm tăng nguy cơ lan rộng và hư hại cây.
+            </p>
+          </div>
+        </article>
+
+        <article class="problem-card" data-reveal style="--reveal-delay: 200ms">
+          <div class="problem-media">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Leafy_Greens_Hydroponics.jpg?width=900"
+              alt="Thông tin môi trường và quan sát cây trồng thủy canh cần được kết nối"
+              loading="lazy"
+            />
+            <span class="problem-num">03</span>
+          </div>
+          <div class="problem-body">
+            <span class="problem-tag">FRAGMENTED INFORMATION</span>
+            <h3>Thông tin phân mảnh, rời rạc</h3>
+            <p>
+              Số liệu nhiệt độ, độ ẩm, dung dịch dinh dưỡng và ghi chép quan sát
+              cây trồng thường nằm tách biệt, khiến việc tổng hợp để ra quyết định trở nên khó khăn.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CORE STRENGTHS & ECOSYSTEM -->
+  <section class="section section-soft" id="solutions">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow"><i data-lucide="sparkles"></i> Năng lực cốt lõi</span>
+        <h2>6 điểm mạnh thực tiễn của LAVIS AI</h2>
+        <p>
+          Được thiết kế xoay quanh quy trình canh tác xà lách thủy canh thực tế —
+          tập trung hỗ trợ quan sát chính xác hơn, cảnh báo sớm hơn và quản lý gọn nhẹ hơn.
+        </p>
+      </div>
+
+      <div class="capabilities-grid">
+        <article class="capability-card" data-reveal style="--reveal-delay: 0ms">
+          <span class="icon-box"><i data-lucide="scan-eye"></i></span>
+          <h3>Giám sát bằng AI Vision</h3>
+          <p>
+            Phân tích hình ảnh cây xà lách theo chu kỳ nhằm hỗ trợ theo dõi sinh trưởng
+            và nhận diện các vùng lá có dấu hiệu bất thường.
+          </p>
+        </article>
+
+        <article class="capability-card" data-reveal style="--reveal-delay: 60ms">
+          <span class="icon-box amber"><i data-lucide="bell-ring"></i></span>
+          <h3>Hỗ trợ cảnh báo sớm</h3>
+          <p>
+            Giúp người trồng kịp thời nhận ra khay cây có biểu hiện đáng ngờ và
+            nhận thông báo để kiểm tra trực tiếp tại giàn.
+          </p>
+        </article>
+
+        <article class="capability-card" data-reveal style="--reveal-delay: 120ms">
+          <span class="icon-box blue"><i data-lucide="thermometer-sun"></i></span>
+          <h3>Giám sát môi trường IoT</h3>
+          <p>
+            Thu thập dữ liệu cảm biến như nhiệt độ, độ ẩm và thông số dung dịch
+            theo cấu hình vườn để hỗ trợ điều phối canh tác.
+          </p>
+        </article>
+
+        <article class="capability-card" data-reveal style="--reveal-delay: 180ms">
+          <span class="icon-box"><i data-lucide="layout-dashboard"></i></span>
+          <h3>Dashboard giám sát tập trung</h3>
+          <p>
+            Hiển thị đồng bộ tình trạng cây trồng, dữ liệu môi trường, lịch sử
+            theo dõi và cảnh báo trên một giao diện thống nhất.
+          </p>
+        </article>
+
+        <article class="capability-card" data-reveal style="--reveal-delay: 240ms">
+          <span class="icon-box blue"><i data-lucide="images"></i></span>
+          <h3>Theo dõi lịch sử trực quan</h3>
+          <p>
+            Lưu trữ ảnh chụp theo từng mốc thời gian giúp người trồng đối chiếu
+            trực tiếp tốc độ phát triển và sự thay đổi của cây qua từng ngày.
+          </p>
+        </article>
+
+        <article class="capability-card" data-reveal style="--reveal-delay: 300ms">
+          <span class="icon-box"><i data-lucide="wrench"></i></span>
+          <h3>Tích hợp thủy canh thực tiễn</h3>
+          <p>
+            Thiết kế phù hợp với mô hình giàn thủy canh hiện có, dễ từng bước
+            tích hợp mà không buộc nhà vườn thay đổi toàn bộ quy trình đang vận hành.
+          </p>
+        </article>
+      </div>
+
+      <div class="ecosystem-divider" data-reveal>
+        <span>KIẾN TRÚC 3 CẤU PHẦN KẾT NỐI</span>
+        <h3>Linh hoạt triển khai từng phần hoặc đồng bộ trọn bộ</h3>
+      </div>
+
       <div class="solutions-grid" id="solutions-grid">
-        <article class="solution-card" data-category="software">
+        <article class="solution-card" data-category="software" data-reveal style="--reveal-delay: 40ms">
           <div class="solution-visual software-visual">
-            <i data-lucide="brain-circuit"></i><span>AI PLATFORM</span>
+            <i data-lucide="brain-circuit"></i>
+            <span>01 / SOFTWARE PLATFORM</span>
           </div>
           <div class="solution-body">
-            <span class="card-index">01 / SOFTWARE</span>
             <h3>Phần mềm LAVIS AI</h3>
             <p>
-              Quản lý thông tin vườn, theo dõi quá trình sinh trưởng và hỗ trợ
-              phân tích hình ảnh cây xà lách.
+              Nền tảng web &amp; mobile quản lý thông tin vườn, theo dõi sinh trưởng
+              và hỗ trợ phân tích hình ảnh cây xà lách theo từng luống.
             </p>
             <ul>
               <li>Phân tích hình ảnh bằng AI Vision</li>
-              <li>Lưu trữ lịch sử theo dõi</li>
-              <li>Hiển thị thông tin trực quan</li>
+              <li>Lưu trữ lịch sử ảnh &amp; nhật ký cảnh báo</li>
+              <li>Dashboard trực quan đa thiết bị</li>
             </ul>
-            <a href="/lien-he" class="text-link"
-              >Tư vấn phần mềm <i data-lucide="arrow-up-right"></i
-            ></a>
+            <a href="/lien-he" data-link class="text-link">
+              Tư vấn phần mềm <i data-lucide="arrow-up-right"></i>
+            </a>
           </div>
         </article>
-        <article class="solution-card" data-category="hardware">
+
+        <article class="solution-card" data-category="hardware" data-reveal style="--reveal-delay: 110ms">
           <div class="solution-visual hardware-visual">
-            <i data-lucide="cpu"></i><span>IOT DEVICES</span>
+            <i data-lucide="cpu"></i>
+            <span>02 / IOT MONITORING</span>
           </div>
           <div class="solution-body">
-            <span class="card-index">02 / HARDWARE</span>
             <h3>Thiết bị giám sát IoT</h3>
             <p>
-              Bộ thiết bị thu thập dữ liệu môi trường và dung dịch thủy canh, hỗ
-              trợ người trồng theo dõi điều kiện canh tác.
+              Cụm camera và cảm biến thu thập dữ liệu môi trường, dung dịch thủy
+              canh tại giàn, truyền ổn định về nền tảng xử lý.
             </p>
             <ul>
-              <li>Cảm biến theo cấu hình hệ thống</li>
-              <li>Thu thập và truyền dữ liệu</li>
-              <li>Có thể mở rộng theo quy mô vườn</li>
+              <li>Cảm biến nhiệt độ, độ ẩm, pH/EC theo cấu hình</li>
+              <li>Gắn gọn trên khung giàn hiện hữu</li>
+              <li>Dễ mở rộng theo số lượng khu vực</li>
             </ul>
-            <a href="/lien-he" class="text-link"
-              >Tư vấn thiết bị <i data-lucide="arrow-up-right"></i
-            ></a>
+            <a href="/lien-he" data-link class="text-link">
+              Tư vấn thiết bị <i data-lucide="arrow-up-right"></i>
+            </a>
           </div>
         </article>
-        <article class="solution-card" data-category="hydro">
+
+        <article class="solution-card" data-category="hydro" data-reveal style="--reveal-delay: 180ms">
           <div class="solution-visual hydro-visual">
-            <i data-lucide="sprout"></i><span>HYDROPONICS</span>
+            <i data-lucide="sprout"></i>
+            <span>03 / HYDROPONIC SYSTEM</span>
           </div>
           <div class="solution-body">
-            <span class="card-index">03 / FARM SYSTEM</span>
             <h3>Mô hình thủy canh</h3>
             <p>
-              Hệ thống giàn trồng xà lách thủy canh được định hướng tích hợp
-              camera và cảm biến để kết nối với nền tảng LAVIS AI.
+              Hệ thống giàn trồng xà lách thủy canh thiết kế tối ưu cho việc
+              bố trí camera quan sát và điểm đặt cảm biến đồng bộ với LAVIS AI.
             </p>
             <ul>
-              <li>Mô hình trồng xà lách</li>
-              <li>Thiết kế theo không gian thực tế</li>
-              <li>Sẵn sàng tích hợp công nghệ</li>
+              <li>Tối ưu cho canh tác xà lách sạch</li>
+              <li>Thiết kế linh hoạt theo diện tích thực tế</li>
+              <li>Sẵn sàng kết nối hạ tầng AI + IoT</li>
             </ul>
-            <a href="/lien-he" class="text-link"
-              >Tư vấn mô hình <i data-lucide="arrow-up-right"></i
-            ></a>
+            <a href="/lien-he" data-link class="text-link">
+              Tư vấn mô hình <i data-lucide="arrow-up-right"></i>
+            </a>
           </div>
         </article>
       </div>
-      <div class="bundle-banner">
+
+      <div class="bundle-banner" data-reveal>
         <div class="bundle-icon"><i data-lucide="layers-3"></i></div>
         <div>
-          <span>GIẢI PHÁP TỔNG THỂ</span>
+          <span>GIẢI PHÁP ĐỒNG BỘ</span>
           <h3>LAVIS AI Full Ecosystem</h3>
           <p>
-            Kết hợp phần mềm + thiết bị + hệ thống thủy canh trong một mô hình
-            đồng bộ.
+            Kết nối trọn vẹn Phần mềm AI + Thiết bị IoT + Mô hình thủy canh
+            trong một giải pháp thống nhất, dễ vận hành và mở rộng.
           </p>
         </div>
-        <a href="/lien-he" class="btn btn-primary"
-          >Nhận tư vấn cấu hình <i data-lucide="arrow-up-right"></i
-        ></a>
+        <a href="/lien-he" data-link class="btn btn-primary">
+          Nhận tư vấn cấu hình <i data-lucide="arrow-up-right"></i>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section section-soft" id="cong-nghe">
-    <div class="container tech-layout">
-      <div class="tech-copy">
-        <span class="eyebrow">Technology inside</span>
-        <h2 class="section-title">
-          Công nghệ làm việc phía sau mỗi luống rau.
-        </h2>
-        <p class="muted">
-          LAVIS AI hướng đến quy trình quan sát và hỗ trợ ra quyết định dựa trên
-          dữ liệu, thay vì chỉ phụ thuộc vào kiểm tra thủ công.
-        </p>
-        <div class="tech-list">
-          <div>
-            <span><i data-lucide="scan-eye"></i></span>
-            <p>
-              <b>Computer Vision</b
-              ><small>Thu thập và phân tích hình ảnh cây trồng.</small>
-            </p>
-          </div>
-          <div>
-            <span><i data-lucide="brain-circuit"></i></span>
-            <p>
-              <b>Deep Learning</b
-              ><small
-                >Hỗ trợ nhận diện dấu hiệu bất thường từ dữ liệu huấn
-                luyện.</small
-              >
-            </p>
-          </div>
-          <div>
-            <span><i data-lucide="radio-tower"></i></span>
-            <p>
-              <b>IoT & Data</b
-              ><small
-                >Kết nối dữ liệu cảm biến và theo dõi điều kiện canh tác.</small
-              >
-            </p>
-          </div>
-        </div>
-      </div>
-      <div class="workflow-card">
-        <div class="workflow-head">
-          <span class="live-dot"></span><b>LAVIS AI · WORKFLOW</b
-          ><small>QUY TRÌNH DỰ KIẾN</small>
-        </div>
-        <div class="workflow-step">
-          <span>01</span>
-          <div>
-            <b>Thu thập dữ liệu</b><small>Camera và cảm biến tại vườn</small>
-          </div>
-          <i data-lucide="camera"></i>
-        </div>
-        <div class="workflow-line"></div>
-        <div class="workflow-step">
-          <span>02</span>
-          <div>
-            <b>AI phân tích</b><small>Xử lý hình ảnh cây xà lách</small>
-          </div>
-          <i data-lucide="scan-search"></i>
-        </div>
-        <div class="workflow-line"></div>
-        <div class="workflow-step">
-          <span>03</span>
-          <div>
-            <b>Hiển thị kết quả</b
-            ><small>Thông tin và dấu hiệu cần chú ý</small>
-          </div>
-          <i data-lucide="chart-no-axes-combined"></i>
-        </div>
-        <div class="workflow-line"></div>
-        <div class="workflow-step">
-          <span>04</span>
-          <div>
-            <b>Theo dõi & lưu trữ</b
-            ><small>Lịch sử quan sát theo thời gian</small>
-          </div>
-          <i data-lucide="database"></i>
-        </div>
-        <p class="workflow-note">Minh họa quy trình định hướng của sản phẩm.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section audience-section">
+  <!-- 4. TANGIBLE PRODUCT EXPERIENCE -->
+  <section class="section section-dark showcase-section" id="san-pham">
     <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Who we serve</span>
-        <h2>Dành cho những mô hình<br />canh tác đang chuyển mình.</h2>
+      <div class="showcase-head-row" data-reveal>
+        <div class="section-header align-left">
+          <span class="eyebrow dark"><i data-lucide="monitor-smartphone"></i> Trải nghiệm sản phẩm</span>
+          <h2>Công nghệ hiện hữu trong từng thao tác hằng ngày.</h2>
+          <p>
+            Tương tác thử với giao diện mẫu của LAVIS AI: chọn từng luống xà lách,
+            xem hình ảnh camera, kiểm tra cảnh báo AI và đối chiếu lịch sử sinh
+            trưởng trên cả Desktop lẫn Mobile.
+          </p>
+        </div>
+
+        <div class="device-switcher" role="tablist" aria-label="Chọn giao diện xem trước">
+          <button
+            type="button"
+            class="device-tab active"
+            role="tab"
+            aria-selected="true"
+            data-device-view="both"
+          >
+            <i data-lucide="layout-grid"></i> Tổng quan 2 màn hình
+          </button>
+          <button
+            type="button"
+            class="device-tab"
+            role="tab"
+            aria-selected="false"
+            data-device-view="desktop"
+          >
+            <i data-lucide="monitor"></i> Desktop
+          </button>
+          <button
+            type="button"
+            class="device-tab"
+            role="tab"
+            aria-selected="false"
+            data-device-view="mobile"
+          >
+            <i data-lucide="smartphone"></i> Mobile
+          </button>
+        </div>
+      </div>
+
+      <div class="showcase-stage view-both" id="product-showcase-stage" data-reveal>
+        <!-- DESKTOP MONITORING DASHBOARD -->
+        <div class="desktop-mockup" aria-label="Mô phỏng giao diện Desktop Dashboard">
+          <div class="mockup-chrome">
+            <div class="chrome-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="chrome-url">
+              <i data-lucide="lock"></i> app.lavis.ai/vuon-thuy-canh-a
+            </div>
+            <span class="sample-badge">Dữ liệu mô phỏng minh họa</span>
+          </div>
+
+          <div class="dash-shell">
+            <div class="dash-topbar">
+              <div class="dash-brand-mini">
+                <span class="live-pulse"></span>
+                <div>
+                  <strong>Vườn Thủy Canh Khu A</strong>
+                  <small>4 luống đang theo dõi · Cập nhật 14:20</small>
+                </div>
+              </div>
+              <div class="bed-selector" role="group" aria-label="Chọn luống xà lách">
+                <button type="button" class="bed-btn active" data-bed="a1">Giàn A · Luống 01</button>
+                <button type="button" class="bed-btn" data-bed="a2">Giàn A · Luống 02</button>
+                <button type="button" class="bed-btn" data-bed="b1">Giàn B · Luống 01</button>
+                <button type="button" class="bed-btn" data-bed="c3">Giàn C · Luống 03</button>
+              </div>
+            </div>
+
+            <div class="dash-grid">
+              <!-- Camera + Location + Visual History -->
+              <div class="dash-main-col">
+                <div class="camera-panel">
+                  <div class="camera-panel-head">
+                    <div>
+                      <span class="cam-id" id="dash-cam-id">CAM-A01</span>
+                      <strong id="dash-bed-title">Giàn A · Luống 01 · Khay 01–12</strong>
+                    </div>
+                    <span class="status-pill ok" id="dash-status-pill">Sinh trưởng ổn định</span>
+                  </div>
+
+                  <div class="camera-feed-box">
+                    <img
+                      id="dash-cam-img"
+                      src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=1100&q=80"
+                      alt="Hình ảnh camera giám sát giàn xà lách thủy canh"
+                    />
+                    <div class="cam-overlay-box" id="dash-ai-box">
+                      <span class="cam-box-label" id="dash-ai-label">
+                        Vùng quan sát · Khay 04 · Tán lá đồng đều
+                      </span>
+                    </div>
+                    <div class="cam-meta-bar">
+                      <span id="dash-location-tag">Vị trí: Giàn A · Luống 01 · Khay 04</span>
+                      <span id="dash-age-tag">Tuổi cây: Ngày 18 / 30</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Visual History Comparison -->
+                <div class="history-panel">
+                  <div class="history-head">
+                    <div>
+                      <strong>Lịch sử quan sát theo thời gian</strong>
+                      <small id="dash-history-note">
+                        Ngày 18: Tán lá phát triển đều, màu xanh tươi tự nhiên.
+                      </small>
+                    </div>
+                    <div class="history-tabs" role="group" aria-label="Chọn mốc lịch sử ảnh">
+                      <button type="button" class="hist-btn" data-day="7">Ngày 07</button>
+                      <button type="button" class="hist-btn" data-day="14">Ngày 14</button>
+                      <button type="button" class="hist-btn active" data-day="21">Ngày 21</button>
+                    </div>
+                  </div>
+                  <div class="history-timeline-bar">
+                    <div class="timeline-track">
+                      <div class="timeline-fill" id="dash-timeline-fill" style="width: 78%;"></div>
+                    </div>
+                    <div class="timeline-meta">
+                      <span id="dash-history-stage">Giai đoạn phát triển tán lá</span>
+                      <span id="dash-history-time">Ảnh ghi nhận lúc 08:30</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- IoT Readings + AI Notifications -->
+              <div class="dash-side-col">
+                <div class="iot-panel">
+                  <div class="panel-subhead">
+                    <span>Chỉ số cảm biến IoT</span>
+                    <small>Theo dõi liên tục</small>
+                  </div>
+                  <div class="iot-grid">
+                    <div class="iot-metric">
+                      <span>Nhiệt độ</span>
+                      <strong id="iot-temp">24.4°C</strong>
+                      <small>Ngưỡng mát ổn định</small>
+                    </div>
+                    <div class="iot-metric">
+                      <span>Độ ẩm</span>
+                      <strong id="iot-humidity">71%</strong>
+                      <small>Thông thoáng phù hợp</small>
+                    </div>
+                    <div class="iot-metric">
+                      <span>pH dung dịch</span>
+                      <strong id="iot-ph">6.0</strong>
+                      <small>Bồn dinh dưỡng A</small>
+                    </div>
+                    <div class="iot-metric">
+                      <span>Độ dẫn EC</span>
+                      <strong id="iot-ec">1.5 mS</strong>
+                      <small>Lưu lượng tuần hoàn tốt</small>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="alerts-panel">
+                  <div class="panel-subhead">
+                    <span>Thông báo &amp; Cảnh báo AI</span>
+                    <small>Nhấn để xem luống</small>
+                  </div>
+                  <div class="alert-feed">
+                    <button type="button" class="alert-item is-warning" data-jump-bed="a2">
+                      <span class="alert-dot amber"></span>
+                      <div>
+                        <strong>Giàn A · Luống 02 · Khay 08</strong>
+                        <p>Ghi nhận dấu hiệu vàng nhẹ ở mép lá dưới. Đề xuất kiểm tra trực tiếp.</p>
+                        <small>14:05 · CAM-A02</small>
+                      </div>
+                    </button>
+
+                    <button type="button" class="alert-item is-warning" data-jump-bed="c3">
+                      <span class="alert-dot amber"></span>
+                      <div>
+                        <strong>Giàn C · Luống 03 · Khay 05</strong>
+                        <p>Tán lá chậm mở hơn so với trung bình cùng lứa Ngày 14. Cần kiểm tra pH/EC.</p>
+                        <small>13:40 · CAM-C03</small>
+                      </div>
+                    </button>
+
+                    <button type="button" class="alert-item is-ok" data-jump-bed="b1">
+                      <span class="alert-dot green"></span>
+                      <div>
+                        <strong>Giàn B · Luống 01 · Khay 12</strong>
+                        <p>Hình ảnh cập nhật định kỳ ổn định, chưa ghi nhận điểm bất thường.</p>
+                        <small>13:15 · CAM-B01</small>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MOBILE MONITORING INTERFACE -->
+        <div class="mobile-mockup" aria-label="Mô phỏng giao diện Mobile">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-screen">
+            <div class="phone-header">
+              <div>
+                <small>LAVIS AI Mobile</small>
+                <strong>Giám sát tại vườn</strong>
+              </div>
+              <span class="phone-status-chip" id="mob-status-badge">Ổn định</span>
+            </div>
+
+            <div class="phone-focus-card">
+              <div class="phone-focus-top">
+                <span id="mob-bed-id">Giàn A · Luống 01</span>
+                <small id="mob-cam-id">CAM-A01</small>
+              </div>
+              <img
+                id="mob-cam-img"
+                src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=600&q=80"
+                alt="Xem nhanh camera trên điện thoại"
+              />
+              <p id="mob-summary-text">
+                Tình trạng lá đồng đều. Chưa có dấu hiệu bất thường cần xử lý gấp.
+              </p>
+              <button type="button" class="phone-ack-btn" id="mob-ack-btn">
+                <i data-lucide="check-circle-2"></i>
+                <span>Đánh dấu đã kiểm tra thực tế</span>
+              </button>
+            </div>
+
+            <div class="phone-iot-row">
+              <div>
+                <small>Nhiệt độ</small>
+                <b id="mob-temp">24.4°C</b>
+              </div>
+              <div>
+                <small>Độ ẩm</small>
+                <b id="mob-humidity">71%</b>
+              </div>
+              <div>
+                <small>pH / EC</small>
+                <b id="mob-phec">6.0 / 1.5</b>
+              </div>
+            </div>
+
+            <div class="phone-quick-note">
+              <i data-lucide="bell"></i>
+              <span id="mob-alert-mini">2 khay cần kiểm tra trực quan hôm nay</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. HOW IT WORKS & TECHNOLOGY -->
+  <section class="section" id="cong-nghe">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow"><i data-lucide="workflow"></i> Quy trình 4 bước</span>
+        <h2>Từ camera tại giàn đến quyết định chăm sóc kịp thời</h2>
         <p>
-          Giải pháp hướng đến các đơn vị muốn ứng dụng công nghệ vào quản lý và
-          vận hành mô hình thủy canh.
+          Quy trình vận hành đơn giản, khép kín nhưng luôn đặt quyền kiểm soát và
+          kinh nghiệm của người trồng ở vị trí trung tâm.
         </p>
       </div>
-      <div class="audience-grid">
-        <article>
-          <span>01</span><i data-lucide="rocket"></i>
-          <h3>Nhà khởi nghiệp</h3>
+
+      <div class="steps-grid">
+        <article class="process-step" data-reveal style="--reveal-delay: 0ms">
+          <div class="step-top">
+            <span class="step-badge">STEP 01</span>
+            <span class="step-icon"><i data-lucide="camera"></i></span>
+          </div>
+          <h3>Capture — Thu thập</h3>
           <p>
-            Tiếp cận mô hình canh tác có hỗ trợ công nghệ, dễ theo dõi và từng
-            bước mở rộng.
+            Camera lắp đặt tại giàn chụp hình ảnh cây xà lách thủy canh định kỳ
+            theo từng luống và khay.
           </p>
         </article>
-        <article>
-          <span>02</span><i data-lucide="users"></i>
-          <h3>Hợp tác xã</h3>
+
+        <article class="process-step" data-reveal style="--reveal-delay: 90ms">
+          <div class="step-top">
+            <span class="step-badge">STEP 02</span>
+            <span class="step-icon"><i data-lucide="scan-search"></i></span>
+          </div>
+          <h3>Analyze — Phân tích</h3>
           <p>
-            Hỗ trợ quản lý thông tin sản xuất và theo dõi nhiều khu vực canh
-            tác.
+            Thị giác máy tính AI xử lý hình ảnh, hỗ trợ nhận biết vùng lá có dấu
+            hiệu bất thường hoặc phát triển khác biệt.
           </p>
         </article>
-        <article>
-          <span>03</span><i data-lucide="house"></i>
-          <h3>Nhà vườn thủy canh</h3>
+
+        <article class="process-step" data-reveal style="--reveal-delay: 180ms">
+          <div class="step-top">
+            <span class="step-badge">STEP 03</span>
+            <span class="step-icon"><i data-lucide="radio-tower"></i></span>
+          </div>
+          <h3>Monitor — Giám sát</h3>
           <p>
-            Bổ sung công cụ giám sát cây trồng và dữ liệu môi trường vào quy
-            trình chăm sóc.
+            Cảm biến IoT ghi nhận thông số môi trường và nền tảng tổng hợp dữ liệu
+            trực quan theo thời gian thực.
           </p>
+        </article>
+
+        <article class="process-step" data-reveal style="--reveal-delay: 270ms">
+          <div class="step-top">
+            <span class="step-badge">STEP 04</span>
+            <span class="step-icon"><i data-lucide="clipboard-check"></i></span>
+          </div>
+          <h3>Respond — Phản hồi</h3>
+          <p>
+            Người trồng xem cảnh báo, kiểm tra đúng vị trí khay cây nghi ngờ và
+            chủ động đưa ra biện pháp chăm sóc phù hợp.
+          </p>
+        </article>
+      </div>
+
+      <div class="tech-pillars-box" data-reveal>
+        <div class="tech-pillars-intro">
+          <span class="eyebrow">Nền tảng công nghệ</span>
+          <h3>Công nghệ phục vụ canh tác — không phức tạp hóa vận hành</h3>
+          <p>
+            LAVIS AI không thay thế người nông dân, mà đóng vai trò trợ lý quan sát
+            bền bỉ giúp mỗi quyết định tại vườn dựa trên hình ảnh và số liệu rõ ràng.
+          </p>
+        </div>
+        <div class="tech-pillars-list">
+          <div class="tech-pillar">
+            <span class="icon-box"><i data-lucide="scan-eye"></i></span>
+            <div>
+              <strong>Computer Vision</strong>
+              <p>Thu thập, chuẩn hóa và theo dõi hình ảnh từng khay xà lách theo góc nhìn cố định.</p>
+            </div>
+          </div>
+          <div class="tech-pillar">
+            <span class="icon-box blue"><i data-lucide="brain-circuit"></i></span>
+            <div>
+              <strong>Deep Learning hỗ trợ nhận diện</strong>
+              <p>Phát hiện sớm các dấu hiệu bất thường trên bề mặt lá dựa trên tập dữ liệu xà lách thực tế.</p>
+            </div>
+          </div>
+          <div class="tech-pillar">
+            <span class="icon-box"><i data-lucide="database"></i></span>
+            <div>
+              <strong>IoT &amp; Dữ liệu đồng bộ</strong>
+              <p>Kết nối chỉ số môi trường với lịch sử hình ảnh để hỗ trợ truy xuất nguyên nhân nhanh hơn.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. COMPETITIVE ADVANTAGES -->
+  <section class="section section-soft comparison-section" id="so-sanh">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow"><i data-lucide="git-compare-arrows"></i> Lợi thế cạnh tranh</span>
+        <h2>Khác biệt giữa theo dõi thủ công và hệ sinh thái LAVIS AI</h2>
+        <p class="positioning-quote">
+          “Không chỉ là một công cụ AI. Đây là hệ sinh thái giám sát thực tiễn
+          được thiết kế dành riêng cho người trồng thủy canh.”
+        </p>
+      </div>
+
+      <div class="comparison-card" data-reveal>
+        <div class="comparison-head">
+          <div class="comp-col-label">Tiêu chí vận hành</div>
+          <div class="comp-col-trad">Giám sát truyền thống</div>
+          <div class="comp-col-lavis">
+            <img src="/assets/lavis-ai-logo.png" alt="LAVIS AI" />
+            <span>LAVIS AI</span>
+          </div>
+        </div>
+
+        <div class="comparison-row">
+          <div class="comp-topic">Cách quan sát vườn</div>
+          <div class="comp-trad">
+            <i data-lucide="minus-circle"></i>
+            <span>Quan sát thủ công lặp đi lặp lại mỗi ngày</span>
+          </div>
+          <div class="comp-lavis">
+            <i data-lucide="check-circle-2"></i>
+            <span>Giám sát trực quan có hỗ trợ camera tự động chụp định kỳ</span>
+          </div>
+        </div>
+
+        <div class="comparison-row">
+          <div class="comp-topic">Lưu trữ quá trình phát triển</div>
+          <div class="comp-trad">
+            <i data-lucide="minus-circle"></i>
+            <span>Khó duy trì hồ sơ theo dõi đồng nhất theo từng khay</span>
+          </div>
+          <div class="comp-lavis">
+            <i data-lucide="check-circle-2"></i>
+            <span>Lịch sử giám sát bằng hình ảnh trực quan theo thời gian</span>
+          </div>
+        </div>
+
+        <div class="comparison-row">
+          <div class="comp-topic">Số liệu môi trường &amp; dung dịch</div>
+          <div class="comp-trad">
+            <i data-lucide="minus-circle"></i>
+            <span>Dữ liệu nhiệt độ, độ ẩm, pH/EC theo dõi tách rời</span>
+          </div>
+          <div class="comp-lavis">
+            <i data-lucide="check-circle-2"></i>
+            <span>Thông tin cảm biến tập trung trên cùng một dashboard</span>
+          </div>
+        </div>
+
+        <div class="comparison-row">
+          <div class="comp-topic">Phát hiện vấn đề cây trồng</div>
+          <div class="comp-trad">
+            <i data-lucide="minus-circle"></i>
+            <span>Các dấu hiệu sớm dễ bị bỏ sót khi kiểm tra nhanh</span>
+          </div>
+          <div class="comp-lavis">
+            <i data-lucide="check-circle-2"></i>
+            <span>Cảnh báo sớm hỗ trợ nhận biết vùng bất thường nhờ AI</span>
+          </div>
+        </div>
+
+        <div class="comparison-row">
+          <div class="comp-topic">Tổ chức thông tin quản lý</div>
+          <div class="comp-trad">
+            <i data-lucide="minus-circle"></i>
+            <span>Thông tin phân tán giữa sổ ghi chép, ảnh điện thoại, ứng dụng rời</span>
+          </div>
+          <div class="comp-lavis">
+            <i data-lucide="check-circle-2"></i>
+            <span>Nền tảng giám sát tích hợp đồng bộ từ phần mềm đến giàn trồng</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. TARGET CUSTOMERS -->
+  <section class="section audience-section" id="khach-hang">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow"><i data-lucide="users"></i> Đối tượng phù hợp</span>
+        <h2>Thiết kế cho mọi quy mô canh tác thủy canh hiện đại</h2>
+        <p>
+          Từ giàn trồng quy mô hộ gia đình đến trang trại nhà kính và các đối
+          tác nghiên cứu nông nghiệp thông minh.
+        </p>
+      </div>
+
+      <div class="audience-showcase">
+        <article class="audience-card featured" data-reveal style="--reveal-delay: 0ms">
+          <div class="audience-photo">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Hydroponic_Greenhouse_in_Armenia.jpg?width=1000"
+              alt="Trang trại thủy canh vừa và nhỏ"
+              loading="lazy"
+            />
+          </div>
+          <div class="audience-content">
+            <span class="audience-index">01 · COMMERCIAL FARMS</span>
+            <h3>Trang trại thủy canh vừa &amp; nhỏ</h3>
+            <p>
+              Chuẩn hóa quy trình theo dõi nhiều luống xà lách cùng lúc, giảm áp
+              lực kiểm tra thủ công và quản lý tập trung lịch sử từng lứa rau.
+            </p>
+          </div>
+        </article>
+
+        <article class="audience-card" data-reveal style="--reveal-delay: 70ms">
+          <div class="audience-photo">
+            <img
+              src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=900&q=80"
+              alt="Đơn vị vận hành nhà kính"
+              loading="lazy"
+            />
+          </div>
+          <div class="audience-content">
+            <span class="audience-index">02 · GREENHOUSE OPERATORS</span>
+            <h3>Đơn vị vận hành nhà kính</h3>
+            <p>
+              Kết hợp theo dõi điều kiện vi khí hậu trong nhà kính với quan sát
+              tình trạng sinh trưởng thực tế theo khu vực.
+            </p>
+          </div>
+        </article>
+
+        <article class="audience-card" data-reveal style="--reveal-delay: 140ms">
+          <div class="audience-photo">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Lettuce_in_Vertical_Farm.jpg?width=900"
+              alt="Người trồng thủy canh tại gia"
+              loading="lazy"
+            />
+          </div>
+          <div class="audience-content">
+            <span class="audience-index">03 · HOME GROWERS</span>
+            <h3>Người trồng thủy canh tại gia</h3>
+            <p>
+              Dễ dàng theo dõi giàn rau sạch ngay trên điện thoại và nhận nhắc nhở
+              khi cây có biểu hiện cần chăm sóc.
+            </p>
+          </div>
+        </article>
+
+        <article class="audience-card" data-reveal style="--reveal-delay: 210ms">
+          <div class="audience-photo">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Leafy_Greens_Hydroponics.jpg?width=900"
+              alt="Đối tác công nghệ nông nghiệp"
+              loading="lazy"
+            />
+          </div>
+          <div class="audience-content">
+            <span class="audience-index">04 · AGRITECH PARTNERS</span>
+            <h3>Đối tác công nghệ nông nghiệp</h3>
+            <p>
+              Cùng thử nghiệm, tích hợp phần cứng IoT, mô hình thủy canh và mở rộng
+              hệ sinh thái nông nghiệp số.
+            </p>
+          </div>
+        </article>
+
+        <article class="audience-card" data-reveal style="--reveal-delay: 280ms">
+          <div class="audience-photo">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Hydroponic_Farming.jpg?width=900"
+              alt="Tổ chức quan tâm nông nghiệp thông minh"
+              loading="lazy"
+            />
+          </div>
+          <div class="audience-content">
+            <span class="audience-index">05 · SMART FARMING ORGS</span>
+            <h3>Hợp tác xã &amp; Tổ chức nông nghiệp thông minh</h3>
+            <p>
+              Ứng dụng mô hình canh tác có dữ liệu minh bạch cho trình diễn kỹ
+              thuật, đào tạo và vận hành đồng bộ.
+            </p>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
+  <!-- 8. CONVERSION & CONSULTATION SECTION -->
   <section class="section contact-section" id="lien-he">
-    <div class="container contact-box">
+    <div class="container contact-box" data-reveal>
       <div class="contact-copy">
-        <span class="eyebrow">Let's grow smarter</span>
-        <h2>Bắt đầu hành trình<br />nông nghiệp thông minh.</h2>
+        <span class="eyebrow"><i data-lucide="message-square-plus"></i> Tư vấn triển khai</span>
+        <h2>Bắt đầu hành trình<br />canh tác thông minh cùng LAVIS AI.</h2>
         <p>
-          Chia sẻ nhu cầu của bạn. Đội ngũ LAVIS AI sẽ tư vấn cấu phần phù hợp
-          với quy mô mô hình.
+          Chia sẻ thông tin về mô hình giàn thủy canh hoặc nhu cầu của bạn. Nhóm
+          LAVIS AI sẽ trao đổi trực tiếp và đề xuất cấu phần phù hợp nhất.
         </p>
+
+        <div class="consult-steps">
+          <div>
+            <span>01</span>
+            <p><b>Tiếp nhận nhu cầu</b><small>Ghi nhận quy mô vườn và mục tiêu theo dõi của bạn.</small></p>
+          </div>
+          <div>
+            <span>02</span>
+            <p><b>Đánh giá phương án</b><small>Tư vấn cấu phần phần mềm, IoT hoặc giàn thủy canh phù hợp.</small></p>
+          </div>
+          <div>
+            <span>03</span>
+            <p><b>Đồng hành triển khai</b><small>Thử nghiệm thực tế và hỗ trợ vận hành hệ thống.</small></p>
+          </div>
+        </div>
+
         <div class="contact-note">
-          <i data-lucide="messages-square"></i
-          ><span>Tư vấn phần mềm · Thiết bị · Mô hình thủy canh</span>
+          <i data-lucide="shield-check"></i>
+          <span>Thông tin của bạn được bảo mật và chỉ dùng cho mục đích tư vấn.</span>
         </div>
       </div>
-      <form class="contact-form" id="consult-form">
-        <h3>Đăng ký tư vấn</h3>
+
+      <form class="contact-form" id="consult-form" novalidate>
+        <h3>Đăng ký tư vấn giải pháp</h3>
         <p>Thông tin có dấu * là bắt buộc.</p>
-        <label
-          >Họ và tên / Đơn vị *<input
+
+        <label>
+          Họ và tên / Đơn vị *
+          <input
             type="text"
             id="lead-name"
-            placeholder="Nguyễn Văn A"
+            name="name"
+            autocomplete="name"
+            maxlength="120"
+            placeholder="Ví dụ: Nguyễn Văn A / Nông trại Xanh"
             required
-        /></label>
+          />
+        </label>
+
         <div class="form-two">
-          <label
-            >Số điện thoại *<input
+          <label>
+            Số điện thoại *
+            <input
               type="tel"
               id="lead-phone"
-              placeholder="Số điện thoại"
-              required /></label
-          ><label
-            >Email<input
+              name="phone"
+              inputmode="tel"
+              autocomplete="tel"
+              maxlength="18"
+              placeholder="09xx xxx xxx"
+              required
+            />
+          </label>
+          <label>
+            Email liên hệ
+            <input
               type="email"
               id="lead-email"
-              placeholder="Email liên hệ"
-          /></label>
+              name="email"
+              autocomplete="email"
+              maxlength="254"
+              placeholder="ten@congty.vn"
+            />
+          </label>
         </div>
-        <label
-          >Bạn quan tâm đến<select id="lead-package">
-            <option value="Giải pháp trọn bộ">Giải pháp trọn bộ</option>
+
+        <label>
+          Bạn quan tâm đến cấu phần nào?
+          <select id="lead-package" name="package">
+            <option value="Giải pháp trọn bộ">Giải pháp trọn bộ (Phần mềm + IoT + Thủy canh)</option>
             <option value="Phần mềm LAVIS AI">Phần mềm LAVIS AI</option>
-            <option value="Thiết bị IoT">Thiết bị IoT</option>
-            <option value="Mô hình thủy canh">Mô hình thủy canh</option>
-          </select></label
-        >
-        <label
-          >Lời nhắn<textarea
+            <option value="Thiết bị IoT">Thiết bị giám sát IoT</option>
+            <option value="Mô hình thủy canh">Mô hình giàn thủy canh</option>
+          </select>
+        </label>
+
+        <label>
+          Mô tả quy mô / Lời nhắn
+          <textarea
             id="lead-message"
+            name="message"
+            maxlength="1200"
             rows="3"
-            placeholder="Mô tả quy mô hoặc nhu cầu của bạn..."
+            placeholder="Chia sẻ diện tích nhà kính, số lượng giàn hoặc nhu cầu cụ thể của bạn..."
           ></textarea>
         </label>
+
         <label class="consent-check">
           <input type="checkbox" id="lead-consent" required />
-          <span>Tôi xác nhận đã đọc và hiểu rõ
+          <span>
+            Tôi xác nhận đã đọc và hiểu rõ
             <a href="/chinh-sach-bao-mat" data-link>Chính sách bảo mật</a>
             và <a href="/dieu-khoan" data-link>Điều khoản website</a>
             của LAVIS AI. *
           </span>
         </label>
-        <button class="btn btn-primary" type="submit">
-          Gửi yêu cầu <i data-lucide="send"></i>
+
+        <button class="btn btn-primary submit-btn" type="submit">
+          Gửi yêu cầu tư vấn <i data-lucide="send"></i>
         </button>
-        <p class="form-feedback" id="form-feedback" role="status"></p>
+
+        <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>

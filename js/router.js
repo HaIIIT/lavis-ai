@@ -17,8 +17,7 @@ const pageConfig = {
     html: "/html/product.html",
     css: "/css/product.css",
     js: "/js/product.js",
-    title:
-      "LAVIS AI — Giải pháp công nghệ xanh trong canh tác xà lách thủy canh",
+    title: "LAVIS AI — Giải pháp công nghệ xanh trong canh tác xà lách thủy canh",
   },
   about: {
     html: "/html/about.html",
@@ -38,18 +37,46 @@ const pageConfig = {
     js: "/js/legal.js",
     title: "Điều khoản website — LAVIS AI",
   },
+  notFound: {
+    html: "/html/not-found.html",
+    css: "/css/legal.css",
+    js: "/js/legal.js",
+    title: "Không tìm thấy trang — LAVIS AI",
+  },
+};
+
+const pathToNavTarget = {
+  "/": "home",
+  "/trang-chu": "home",
+  "/giai-phap": "solutions",
+  "/san-pham": "san-pham",
+  "/cong-nghe": "cong-nghe",
+  "/gioi-thieu": "about",
+  "/lien-he": "lien-he",
 };
 
 export function getRouteKey(pathname) {
   const cleanPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
-
-  return routes[cleanPath] || "product";
+  return routes[cleanPath] || "notFound";
 }
 
-function updateActiveNav(activeKey) {
-  document.querySelectorAll("[data-route]").forEach((el) => {
-    el.classList.toggle("active", el.dataset.route === activeKey);
+function updateActiveNav(pathname, activeKey) {
+  const cleanPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+  const target = pathToNavTarget[cleanPath] || (activeKey === "about" ? "about" : "");
+
+  document.querySelectorAll("[data-nav-target]").forEach((el) => {
+    el.classList.toggle("active", Boolean(target) && el.dataset.navTarget === target);
   });
+}
+
+function resolveHashForPath(pathname, hash) {
+  if (hash) return hash;
+  const cleanPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+  if (cleanPath === "/lien-he") return "#lien-he";
+  if (cleanPath === "/cong-nghe") return "#cong-nghe";
+  if (cleanPath === "/giai-phap") return "#solutions";
+  if (cleanPath === "/san-pham") return "#san-pham";
+  return "";
 }
 
 function handleHashScroll(hash) {
@@ -57,7 +84,6 @@ function handleHashScroll(hash) {
     window.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
-
   const target = document.querySelector(hash);
   if (target) target.scrollIntoView({ behavior: "smooth" });
 }
@@ -68,9 +94,7 @@ export async function renderRoute(
 ) {
   const key = getRouteKey(pathname);
   const cfg = pageConfig[key];
-  if (!hash && pathname === "/lien-he") hash = "#lien-he";
-  if (!hash && pathname === "/cong-nghe") hash = "#cong-nghe";
-  if (!hash && pathname === "/giai-phap") hash = "#solutions";
+  const resolvedHash = resolveHashForPath(pathname, hash);
 
   document.title = cfg.title;
   loadPageStyle(cfg.css);
@@ -78,14 +102,13 @@ export async function renderRoute(
   try {
     await loadHTML("#app", cfg.html);
     await runPageScript(cfg.js);
-    updateActiveNav(key);
+    updateActiveNav(pathname, key);
 
     if (window.lucide) window.lucide.createIcons();
 
-    requestAnimationFrame(() => handleHashScroll(hash));
+    requestAnimationFrame(() => handleHashScroll(resolvedHash));
   } catch (err) {
     const app = document.getElementById("app");
-
     if (app) {
       app.innerHTML = `
         <div class="container">
@@ -95,13 +118,14 @@ export async function renderRoute(
           </div>
         </div>`;
     }
-
     console.error(err);
   }
 }
 
 export function navigateTo(url) {
   const targetUrl = new URL(url, window.location.origin);
+  const currentKey = getRouteKey(window.location.pathname);
+  const nextKey = getRouteKey(targetUrl.pathname);
 
   if (targetUrl.pathname !== window.location.pathname) {
     window.history.pushState(
@@ -110,18 +134,24 @@ export function navigateTo(url) {
       targetUrl.pathname + targetUrl.search + targetUrl.hash,
     );
 
-    renderRoute(targetUrl.pathname, targetUrl.hash);
+    if (currentKey === nextKey && nextKey === "product") {
+      updateActiveNav(targetUrl.pathname, nextKey);
+      const resolvedHash = resolveHashForPath(targetUrl.pathname, targetUrl.hash);
+      handleHashScroll(resolvedHash);
+    } else {
+      renderRoute(targetUrl.pathname, targetUrl.hash);
+    }
   } else if (targetUrl.hash) {
     window.history.pushState(
       {},
       "",
       targetUrl.pathname + targetUrl.search + targetUrl.hash,
     );
-
     handleHashScroll(targetUrl.hash);
   } else {
     window.history.pushState({}, "", targetUrl.pathname);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const resolvedHash = resolveHashForPath(targetUrl.pathname, "");
+    handleHashScroll(resolvedHash);
   }
 }
 
