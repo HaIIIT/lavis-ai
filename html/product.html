@@ -961,6 +961,8 @@
             type="text"
             id="lead-name"
             name="name"
+            autocomplete="name"
+            maxlength="120"
             placeholder="Ví dụ: Nguyễn Văn A / Nông trại Xanh"
             required
           />
@@ -973,6 +975,9 @@
               type="tel"
               id="lead-phone"
               name="phone"
+              inputmode="tel"
+              autocomplete="tel"
+              maxlength="18"
               placeholder="09xx xxx xxx"
               required
             />
@@ -983,6 +988,8 @@
               type="email"
               id="lead-email"
               name="email"
+              autocomplete="email"
+              maxlength="254"
               placeholder="ten@congty.vn"
             />
           </label>
@@ -1003,6 +1010,7 @@
           <textarea
             id="lead-message"
             name="message"
+            maxlength="1200"
             rows="3"
             placeholder="Chia sẻ diện tích nhà kính, số lượng giàn hoặc nhu cầu cụ thể của bạn..."
           ></textarea>
