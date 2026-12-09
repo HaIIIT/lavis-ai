@@ -13,7 +13,7 @@ const BED_DATA = {
     aiLabel: "Vùng quan sát · Khay 04 · Tán lá đồng đều",
     mobileSummary:
       "Tình trạng lá đồng đều. Chưa ghi nhận dấu hiệu bất thường cần xử lý.",
-    img: "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=1100&q=80",
+    img: "/pic/photo-1530836369250-ef72a3f5cda8.avif",
     temp: "24.4°C",
     humidity: "71%",
     ph: "6.0",
@@ -51,7 +51,7 @@ const BED_DATA = {
     aiLabel: "Chú ý · Khay 08 · Mép lá dưới hơi ngả vàng",
     mobileSummary:
       "Ghi nhận dấu hiệu vàng nhẹ ở mép lá dưới tại Khay 08. Đề xuất kiểm tra trực tiếp.",
-    img: "https://images.unsplash.com/photo-1529313780224-1a12b68bed16?auto=format&fit=crop&w=1100&q=80",
+    img: "/pic/photo-1529313780224-1a12b68bed16.avif",
     temp: "25.3°C",
     humidity: "75%",
     ph: "6.2",
@@ -89,7 +89,7 @@ const BED_DATA = {
     aiLabel: "Vùng quan sát · Khay 12 · Phủ tán đồng đều",
     mobileSummary:
       "Hình ảnh cập nhật định kỳ ổn định, chưa ghi nhận điểm bất thường.",
-    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Leafy_Greens_Hydroponics.jpg?width=1100",
+    img: "/pic/Leafy_Greens_Hydroponics.jpg",
     temp: "24.1°C",
     humidity: "69%",
     ph: "5.9",
@@ -127,7 +127,7 @@ const BED_DATA = {
     aiLabel: "Chú ý · Khay 05 · Tán mở chậm hơn cùng lứa",
     mobileSummary:
       "Tán lá Khay 05 mở chậm hơn trung bình lứa Ngày 14. Đề xuất kiểm tra pH/EC và ánh sáng.",
-    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Hydroponic_Farming.jpg?width=1100",
+    img: "/pic/Hydroponic_Farming.jpg",
     temp: "25.8°C",
     humidity: "74%",
     ph: "6.4",
