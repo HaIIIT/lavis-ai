@@ -37,6 +37,12 @@ const pageConfig = {
     js: "/js/legal.js",
     title: "Điều khoản website — LAVIS AI",
   },
+  notFound: {
+    html: "/html/not-found.html",
+    css: "/css/legal.css",
+    js: "/js/legal.js",
+    title: "Không tìm thấy trang — LAVIS AI",
+  },
 };
 
 const pathToNavTarget = {
@@ -51,7 +57,7 @@ const pathToNavTarget = {
 
 export function getRouteKey(pathname) {
   const cleanPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
-  return routes[cleanPath] || "product";
+  return routes[cleanPath] || "notFound";
 }
 
 function updateActiveNav(pathname, activeKey) {
